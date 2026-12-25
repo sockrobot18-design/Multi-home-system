@@ -1,0 +1,29 @@
+command /home:
+    permission: skript.home
+    description: Opens home UI
+    trigger:
+        open chest inventory with 3 rows named "&7HOMES" to player
+
+        loop integers from 1 to 7:
+            set slot (loop-value + 9) of player's current inventory to red bed named "&aHome %loop-value%"
+
+on inventory click:
+    if name of player's current inventory is "&7HOMES":
+        cancel event
+
+        if index of event-slot is between 10 and 16:
+            if name of event-item contains "Home":
+                set {_n} to index of event-slot - 9
+                set {_id} to uuid of player
+
+                if click type is right mouse button:
+                    set {home::%{_id}%::%{_n}%} to location of player
+                    send "&aHome %{_n}% set!" to player
+
+                else if click type is left mouse button:
+                    if {home::%{_id}%::%{_n}%} is set:
+                        close player's inventory
+                        teleport player to {home::%{_id}%::%{_n}%}
+                        send "&aTeleported to Home %{_n}%" to player
+                    else:
+                        send "&cHome %{_n}% isn't set. Right-click to set it." to player
